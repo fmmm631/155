@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f9ff"/>
+      <stop offset="1" stop-color="#e5f1ff"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5f5"/>
+      <stop offset="1" stop-color="#ffe9eb"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3fff8"/>
+      <stop offset="1" stop-color="#e5f8ee"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9e9"/>
+      <stop offset="1" stop-color="#fff1d2"/>
+    </linearGradient>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2878d0"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#db4761"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2d9a64"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17283e; }
+      .title { font-size: 34px; font-weight: 700; fill: #102b56; }
+      .stage { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 14px; fill: #53677f; }
+      .cardtitle { font-size: 19px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; fill: #344860; }
+      .tiny { font-size: 13px; fill: #50647b; }
+      .output { font-size: 15px; font-weight: 600; }
+      .math { font-family: "DejaVu Sans", "Noto Sans", sans-serif; font-size: 16px; font-style: italic; fill: #18395f; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+  <rect x="258" y="18" width="1084" height="66" rx="14" fill="url(#header)" stroke="#2474cc" stroke-width="2.5"/>
+  <text x="800" y="61" class="title" text-anchor="middle">轴承微滑移仿真预研技术路线</text>
+  <text x="800" y="105" class="sub" text-anchor="middle">有限元建模 · 瞬态变载 · 多源虚拟信号 · 微滑移特征映射</text>
+
+  <!-- Stage headers -->
+  <g>
+    <rect x="30" y="132" width="365" height="124" rx="15" fill="url(#blue)" stroke="#2580db" stroke-width="2"/>
+    <circle cx="68" cy="169" r="22" fill="#2878d0"/><text x="68" y="177" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">1</text>
+    <text x="104" y="174" class="stage">建立轴承接触有限元模型</text>
+    <text x="52" y="211" class="sub">Abaqus · 接触力学 · 几何与材料定义</text>
+    <text x="52" y="238" class="tiny">从结构与接触关系出发，构建稳态/瞬态分析基础</text>
+
+    <rect x="425" y="132" width="365" height="124" rx="15" fill="url(#red)" stroke="#db4761" stroke-width="2"/>
+    <circle cx="463" cy="169" r="22" fill="#d9435c"/><text x="463" y="177" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">2</text>
+    <text x="499" y="174" class="stage">施加瞬态变载工况</text>
+    <text x="447" y="211" class="sub">载荷谱生成 · 风况模拟 · 瞬态分析</text>
+    <text x="447" y="238" class="tiny">提取微滑移时程及接触状态随时间的演化</text>
+
+    <rect x="820" y="132" width="365" height="124" rx="15" fill="url(#amber)" stroke="#e0a52c" stroke-width="2"/>
+    <circle cx="858" cy="169" r="22" fill="#d6961e"/><text x="858" y="177" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">3</text>
+    <text x="894" y="174" class="stage">生成多源虚拟信号</text>
+    <text x="842" y="211" class="sub">接触刚度 · 能量耗散 · 摩擦功耗</text>
+    <text x="842" y="238" class="tiny">建立力学量到振动、AE、温度的代理映射</text>
+
+    <rect x="1215" y="132" width="355" height="124" rx="15" fill="url(#green)" stroke="#31a56c" stroke-width="2"/>
+    <circle cx="1253" cy="169" r="22" fill="#2d9a64"/><text x="1253" y="177" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">4</text>
+    <text x="1289" y="174" class="stage">建立微滑移—特征映射</text>
+    <text x="1237" y="211" class="sub">信号特征 · 相关性 · 回归建模</text>
+    <text x="1237" y="238" class="tiny">验证模型精度与适用范围</text>
+  </g>
+  <path d="M397 192 H416" stroke="#2878d0" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <path d="M792 192 H811" stroke="#db4761" stroke-width="4" marker-end="url(#arrowRed)"/>
+  <path d="M1187 192 H1206" stroke="#2d9a64" stroke-width="4" marker-end="url(#arrowGreen)"/>
+
+  <!-- Main content panels -->
+  <g>
+    <rect x="30" y="276" width="365" height="510" rx="14" fill="#fbfdff" stroke="#79b5f0" stroke-width="1.5"/>
+    <rect x="30" y="276" width="365" height="48" rx="14" fill="#eaf4ff"/>
+    <text x="50" y="307" class="cardtitle">模型构建与接触定义</text>
+    <rect x="52" y="346" width="321" height="112" rx="12" fill="#fff" stroke="#9cc8f2"/>
+    <text x="72" y="376" class="body" font-weight="700">几何建模与网格划分</text>
+    <text x="72" y="405" class="small">轴承内外圈、滚动体及接触区域</text>
+    <text x="72" y="432" class="small">局部网格加密，兼顾精度与计算成本</text>
+    <rect x="52" y="474" width="321" height="112" rx="12" fill="#fff" stroke="#9cc8f2"/>
+    <text x="72" y="504" class="body" font-weight="700">接触设置与材料属性</text>
+    <text x="72" y="533" class="small">定义法向/切向接触与摩擦参数</text>
+    <text x="72" y="560" class="small">输入弹性、密度及必要的材料参数</text>
+    <rect x="52" y="602" width="321" height="146" rx="12" fill="#f3f8ff" stroke="#5b9fe6" stroke-dasharray="6 4"/>
+    <text x="72" y="632" class="body" font-weight="700">模型输出</text>
+    <text x="72" y="663" class="math">F<tspan baseline-shift="sub" font-size="12">contact</tspan>(t),  p(x,t),  k<tspan baseline-shift="sub" font-size="12">contact</tspan>(t)</text>
+    <text x="72" y="694" class="small">稳态/瞬态接触力学模型</text>
+    <text x="72" y="721" class="tiny">为变载响应计算提供可信的边界与接触条件</text>
+
+    <rect x="425" y="276" width="365" height="510" rx="14" fill="#fffdfd" stroke="#ef9aa8" stroke-width="1.5"/>
+    <rect x="425" y="276" width="365" height="48" rx="14" fill="#fff0f2"/>
+    <text x="445" y="307" class="cardtitle">载荷谱驱动的瞬态响应</text>
+    <rect x="447" y="346" width="321" height="130" rx="12" fill="#fff" stroke="#efa3ad"/>
+    <text x="467" y="376" class="body" font-weight="700">变载工况输入</text>
+    <path d="M472 432 L505 426 L538 435 L571 402 L604 411 L637 390 L670 399 L742 370" fill="none" stroke="#d9435c" stroke-width="3"/>
+    <path d="M472 444 H744 M472 444 V394" stroke="#9eacba" stroke-width="1"/>
+    <text x="472" y="463" class="tiny">风况/工况 → 随时间变化的载荷谱</text>
+    <rect x="447" y="493" width="321" height="102" rx="12" fill="#fff" stroke="#efa3ad"/>
+    <text x="467" y="523" class="body" font-weight="700">瞬态求解与结果提取</text>
+    <text x="467" y="552" class="small">接触力、压力、相对滑移与摩擦响应</text>
+    <text x="467" y="578" class="small">统一时间步长，形成同步时程数据</text>
+    <rect x="447" y="612" width="321" height="136" rx="12" fill="#fff6f7" stroke="#e86a7e" stroke-dasharray="6 4"/>
+    <text x="467" y="642" class="body" font-weight="700">微滑移时程产出</text>
+    <text x="607" y="685" class="math" text-anchor="middle">δ<tspan baseline-shift="sub" font-size="12">s</tspan>(t),  p(t)</text>
+    <text x="467" y="720" class="small">描述滑移幅值与接触压力的动态演化</text>
+
+    <rect x="820" y="276" width="365" height="510" rx="14" fill="#fffefa" stroke="#e8bd62" stroke-width="1.5"/>
+    <rect x="820" y="276" width="365" height="48" rx="14" fill="#fff5d9"/>
+    <text x="840" y="307" class="cardtitle">力学量到虚拟信号映射</text>
+    <rect x="842" y="346" width="321" height="100" rx="12" fill="#fff" stroke="#e8bd62"/>
+    <rect x="859" y="366" width="93" height="58" rx="8" fill="#eef5ff" stroke="#75a7e4"/>
+    <text x="905" y="390" class="small" text-anchor="middle">接触刚度</text><text x="905" y="414" class="math" text-anchor="middle">k<tspan baseline-shift="sub" font-size="11">c</tspan>(t)</text>
+    <path d="M958 395 H995" stroke="#d6961e" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+    <rect x="1005" y="366" width="139" height="58" rx="8" fill="#f5f0ff" stroke="#a285d9"/>
+    <text x="1074" y="390" class="small" text-anchor="middle">虚拟振动</text><text x="1074" y="414" class="tiny" text-anchor="middle">幅值 / 频带响应</text>
+    <rect x="842" y="460" width="321" height="100" rx="12" fill="#fff" stroke="#e8bd62"/>
+    <rect x="859" y="480" width="93" height="58" rx="8" fill="#fff3e8" stroke="#e5a56a"/>
+    <text x="905" y="504" class="small" text-anchor="middle">能量耗散</text><text x="905" y="528" class="math" text-anchor="middle">E<tspan baseline-shift="sub" font-size="11">d</tspan>(t)</text>
+    <path d="M958 509 H995" stroke="#d6961e" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+    <rect x="1005" y="480" width="139" height="58" rx="8" fill="#fff0f1" stroke="#e38290"/>
+    <text x="1074" y="504" class="small" text-anchor="middle">虚拟 AE</text><text x="1074" y="528" class="tiny" text-anchor="middle">事件 / 能量特征</text>
+    <rect x="842" y="574" width="321" height="100" rx="12" fill="#fff" stroke="#e8bd62"/>
+    <rect x="859" y="594" width="93" height="58" rx="8" fill="#fff8dc" stroke="#ddbf59"/>
+    <text x="905" y="618" class="small" text-anchor="middle">摩擦功耗</text><text x="905" y="642" class="math" text-anchor="middle">P<tspan baseline-shift="sub" font-size="11">f</tspan>(t)</text>
+    <path d="M958 623 H995" stroke="#d6961e" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+    <rect x="1005" y="594" width="139" height="58" rx="8" fill="#fff9e8" stroke="#ddbf59"/>
+    <text x="1074" y="618" class="small" text-anchor="middle">虚拟温度</text><text x="1074" y="642" class="tiny" text-anchor="middle">热响应 / 温升</text>
+    <rect x="842" y="692" width="321" height="56" rx="10" fill="#fff9e8" stroke="#dda82f" stroke-dasharray="6 4"/>
+    <text x="1002" y="716" class="output" text-anchor="middle">输出：振动 + AE + 温度</text>
+    <text x="1002" y="738" class="tiny" text-anchor="middle">时间同步的多源虚拟信号数据集</text>
+
+    <rect x="1215" y="276" width="355" height="510" rx="14" fill="#fbfffc" stroke="#82cea4" stroke-width="1.5"/>
+    <rect x="1215" y="276" width="355" height="48" rx="14" fill="#e9f9ef"/>
+    <text x="1235" y="307" class="cardtitle">特征映射与模型验证</text>
+    <rect x="1237" y="346" width="311" height="104" rx="12" fill="#fff" stroke="#9bd6b4"/>
+    <text x="1257" y="376" class="body" font-weight="700">多源信号特征提取</text>
+    <text x="1257" y="406" class="small">时域 / 频域 / 时频特征</text>
+    <text x="1257" y="432" class="tiny">振动、AE、温度与微滑移时程对齐</text>
+    <rect x="1237" y="468" width="311" height="104" rx="12" fill="#fff" stroke="#9bd6b4"/>
+    <text x="1257" y="498" class="body" font-weight="700">相关性分析与回归建模</text>
+    <text x="1257" y="528" class="small">筛选敏感特征，拟合映射关系</text>
+    <text x="1257" y="554" class="math">δ<tspan baseline-shift="sub" font-size="12">s</tspan>(t)  ↔  {V(t), AE(t), T(t)}</text>
+    <rect x="1237" y="590" width="311" height="74" rx="12" fill="#fff" stroke="#9bd6b4"/>
+    <text x="1257" y="620" class="body" font-weight="700">独立数据验证</text>
+    <text x="1257" y="648" class="small">误差评估 · 稳健性 · 适用性</text>
+    <rect x="1237" y="682" width="311" height="66" rx="12" fill="#edfff3" stroke="#42ad73" stroke-dasharray="6 4"/>
+    <text x="1392" y="711" class="output" text-anchor="middle">产出：微滑移—特征映射模型</text>
+    <text x="1392" y="736" class="tiny" text-anchor="middle">支撑状态识别与后续实验方案设计</text>
+  </g>
+
+  <!-- Bottom summary ribbon -->
+  <rect x="30" y="820" width="1540" height="140" rx="16" fill="#f7faff" stroke="#bdd5ed" stroke-width="1.5"/>
+  <text x="58" y="856" font-size="19" font-weight="700" fill="#173c67">技术路线闭环</text>
+  <text x="58" y="888" class="small">接触力学建模</text>
+  <path d="M182 882 H238" stroke="#2878d0" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="256" y="888" class="small">瞬态微滑移响应</text>
+  <path d="M392 882 H448" stroke="#db4761" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text x="466" y="888" class="small">多源虚拟信号</text>
+  <path d="M578 882 H634" stroke="#d6961e" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text x="652" y="888" class="small">特征提取与相关性分析</text>
+  <path d="M840 882 H896" stroke="#2d9a64" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="914" y="888" class="small">回归映射与验证</text>
+  <rect x="1120" y="844" width="410" height="82" rx="12" fill="#fff" stroke="#9ebcdd"/>
+  <text x="1325" y="875" text-anchor="middle" class="output">关键产出</text>
+  <text x="1325" y="905" text-anchor="middle" class="small">接触模型 · δₛ(t)/p(t) · 虚拟信号集 · 映射模型</text>
+  <text x="800" y="944" text-anchor="middle" class="tiny">仿真预研：建立从轴承接触状态到可观测多源特征的可解释映射链路</text>
+</svg>
